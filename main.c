@@ -12,6 +12,30 @@ void somatoria(int x, int y) {
   printf("\n A somatoria é %ld\n", soma);
 }
 
+long int somatoriaRecursiva(int x, int y){
+  if(x<=y){
+    long int soma = x;
+    
+      long int resultado = somatoriaRecursiva(x+1, y);
+      printf("%ld -", resultado);
+      return soma + resultado;
+  }
+  else {
+    return 0;
+  }
+}
+
+long int produtoriaRecursiva(int x, int y){
+  if(y>=x){
+    long int resultado = produtoriaRecursiva(x, y-1);
+    printf("%ld - ", resultado);
+    return y*resultado;
+  } 
+  else {
+    return 1;
+  }
+}
+
 int main(void) {
   printf("\n\n Inicio do Programa");
   printf("\n\n Digite numero x: ");
@@ -19,7 +43,7 @@ int main(void) {
   printf("\n\nDigite o numero y: ");
   scanf("%d", &y);
   
-  soma(x, y);
+  printf("\nA somatoria é: %ld", somatoriaRecursiva(x, y));
   
   return 0;
 }
